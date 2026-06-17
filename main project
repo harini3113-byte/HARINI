@@ -1,0 +1,208 @@
+import tkinter as tk
+from tkinter import messagebox
+import webbrowser
+from PIL import Image, ImageTk
+
+
+destinations = {
+    "Tamil Nadu": {
+        "why": "Rich culture and ancient temples",
+        "places": "Ooty, Kodaikanal, Madurai",
+        "food": "Idli, Dosa, Sambar",
+        "time": "October to March",
+        "budget": "₹8,000 – ₹15,000"
+    },
+    "Kerala": {
+        "why": "Backwaters and greenery",
+        "places": "Munnar, Alleppey, Wayanad",
+        "food": "Sadya, Appam",
+        "time": "September to March",
+        "budget": "₹10,000 – ₹18,000"
+    },
+    "Karnataka": {
+        "why": "Heritage and IT hub",
+        "places": "Bangalore, Mysore, Coorg",
+        "food": "Bisi Bele Bath",
+        "time": "October to February",
+        "budget": "₹9,000 – ₹16,000"
+    },
+    "Andhra Pradesh": {
+        "why": "Spiritual and beaches",
+        "places": "Tirupati, Vizag",
+        "food": "Pulihora",
+        "time": "October to March",
+        "budget": "₹8,000 – ₹14,000"
+    },
+    "Telangana": {
+        "why": "Historic monuments",
+        "places": "Hyderabad",
+        "food": "Biryani",
+        "time": "October to March",
+        "budget": "₹7,000 – ₹12,000"
+    },
+    "Maharashtra": {
+        "why": "Beaches and city life",
+        "places": "Mumbai, Lonavala",
+        "food": "Vada Pav",
+        "time": "October to February",
+        "budget": "₹10,000 – ₹20,000"
+    },
+    "Goa": {
+        "why": "Beaches and nightlife",
+        "places": "Baga, Calangute",
+        "food": "Seafood",
+        "time": "November to February",
+        "budget": "₹12,000 – ₹18,000"
+    },
+    "Rajasthan": {
+        "why": "Royal heritage",
+        "places": "Jaipur, Udaipur",
+        "food": "Dal Baati",
+        "time": "October to March",
+        "budget": "₹10,000 – ₹18,000"
+    },
+    "Uttar Pradesh": {
+        "why": "Historic monuments",
+        "places": "Agra, Varanasi",
+        "food": "Kebabs",
+        "time": "October to March",
+        "budget": "₹8,000 – ₹15,000"
+    },
+    "West Bengal": {
+        "why": "Cultural heritage",
+        "places": "Kolkata, Darjeeling",
+        "food": "Fish Curry",
+        "time": "October to March",
+        "budget": "₹9,000 – ₹16,000"
+    },
+    "Punjab": {
+        "why": "Culture and food",
+        "places": "Amritsar",
+        "food": "Butter Chicken",
+        "time": "October to March",
+        "budget": "₹7,000 – ₹13,000"
+    },
+    "Himachal Pradesh": {
+        "why": "Snow and mountains",
+        "places": "Manali, Shimla",
+        "food": "Siddu",
+        "time": "March to June",
+        "budget": "₹10,000 – ₹18,000"
+    },
+    "Uttarakhand": {
+        "why": "Pilgrimage & hills",
+        "places": "Rishikesh",
+        "food": "Aloo ke Gutke",
+        "time": "March to June",
+        "budget": "₹9,000 – ₹15,000"
+    },
+    "Gujarat": {
+        "why": "Culture & deserts",
+        "places": "Rann of Kutch",
+        "food": "Dhokla",
+        "time": "October to February",
+        "budget": "₹8,000 – ₹15,000"
+    },
+    "Assam": {
+        "why": "Tea gardens",
+        "places": "Kaziranga",
+        "food": "Assamese Thali",
+        "time": "October to April",
+        "budget": "₹9,000 – ₹16,000"
+    },
+    "Sikkim": {
+        "why": "Mountain beauty",
+        "places": "Gangtok",
+        "food": "Momos",
+        "time": "March to June",
+        "budget": "₹10,000 – ₹18,000"
+    },
+    "Jammu and Kashmir": {
+        "why": "Paradise on Earth",
+        "places": "Srinagar, Gulmarg",
+        "food": "Wazwan",
+        "time": "April to October",
+        "budget": "₹12,000 – ₹22,000"
+    }
+}
+
+# FUNCTIONS #
+def show_details():
+    state = state_var.get()
+    if state not in destinations:
+        messagebox.showwarning("Warning", "Please select a state")
+        return
+
+    info = destinations[state]
+    text.delete("1.0", tk.END)
+    text.insert(tk.END, f"STATE: {state}\n\n")
+    text.insert(tk.END, f"WHY VISIT:\n{info['why']}\n\n")
+    text.insert(tk.END, f"PLACES:\n{info['places']}\n\n")
+    text.insert(tk.END, f"FOOD:\n{info['food']}\n\n")
+    text.insert(tk.END, f"BEST TIME:\n{info['time']}n\n")
+    text.insert(tk.END, f"BUDGET:\n{info['budget']}")
+
+    try:
+        img = Image.open(f"images/{state}.png")
+        img = img.resize((350, 200))
+        photo = ImageTk.PhotoImage(img)
+        img_label.config(image=photo)
+        img_label.image = photo
+    except:
+        img_label.config(image="")
+
+def open_video():
+    webbrowser.open(f"https://www.youtube.com/results?search_query={state_var.get()}+tourism")
+
+def open_map():
+    webbrowser.open(f"https://www.google.com/maps/search/{state_var.get()}")
+
+def open_weather():
+    webbrowser.open(f"https://www.google.com/search?q=weather+in+{state_var.get()}")
+
+def open_hotels():
+    webbrowser.open(f"https://www.google.com/search?q=hotels+in+{state_var.get()}")
+
+def search_state():
+    key = search_var.get().title()
+    if key in destinations:
+        state_var.set(key)
+        show_details()
+    else:
+        messagebox.showinfo("Not Found", "State not found")
+
+#  GUI #
+root = tk.Tk()
+root.title("EXPLORE HUB 🌏")
+root.geometry("700x750")
+
+tk.Label(root, text="EXPLORE HUB🌏", font=("Arial", 20, "bold")).pack(pady=10)
+
+search_var = tk.StringVar()
+tk.Entry(root, textvariable=search_var).pack(pady=5)
+tk.Button(root, text="🔍 Search", command=search_state).pack()
+
+state_var = tk.StringVar()
+state_var.set("Select a State")
+tk.OptionMenu(root, state_var, *destinations.keys()).pack(pady=10)
+
+tk.Button(root, text="Show Details", command=show_details).pack(pady=5)
+
+img_label = tk.Label(root)
+img_label.pack(pady=10)
+
+text = tk.Text(root, height=15, width=80)
+text.pack(pady=10)
+
+# Feature Buttons#
+btn_frame = tk.Frame(root)
+btn_frame.pack(pady=10)
+
+tk.Button(btn_frame, text="🎥 Video", command=open_video).grid(row=0, column=0, padx=5)
+tk.Button(btn_frame, text="🗺️ Map", command=open_map).grid(row=0, column=1, padx=5)
+tk.Button(btn_frame, text="🌦️ Weather", command=open_weather).grid(row=0, column=2, padx=5)
+tk.Button(btn_frame, text="🏨 Hotels", command=open_hotels).grid(row=0, column=3, padx=5)
+
+
+
+root.mainloop()
